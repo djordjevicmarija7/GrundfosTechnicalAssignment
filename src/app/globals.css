@@ -178,3 +178,164 @@ h1 {
   cursor: wait;
   opacity: 0.7;
 }
+
+.stops-section {
+  margin-top: 2.5rem;
+}
+
+.stops-section > h2 {
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+}
+
+.stop-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 1px solid #dce4e9;
+  border-radius: 0.75rem;
+  background: #fff;
+}
+
+.stop-filter {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.stop-filter input,
+.stop-filter select,
+.close-stop-form input {
+  min-height: 2.75rem;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid #b9c6cf;
+  border-radius: 0.4rem;
+  background: #fff;
+  color: #17212b;
+  font: inherit;
+}
+
+.filter-hint {
+  flex-basis: 100%;
+  margin: 0;
+  color: #637381;
+  font-size: 0.85rem;
+}
+
+.stop-list {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.stop-row {
+  padding: 1.25rem;
+  border: 1px solid #dce4e9;
+  border-radius: 0.75rem;
+  background: #fff;
+}
+
+.stop-row-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.stop-row-header h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.stop-cause {
+  padding: 0.3rem 0.6rem;
+  border-radius: 999px;
+  background: #e9f2f5;
+  color: #24566a;
+  font-size: 0.85rem;
+}
+
+.stop-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  margin: 0;
+}
+
+.stop-details > div {
+  min-width: 10rem;
+}
+
+.stop-details dt {
+  margin-bottom: 0.3rem;
+  color: #526576;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.stop-details dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.stop-details .stop-comment {
+  flex: 1 1 100%;
+}
+
+.ongoing-label {
+  color: #9a4f00;
+  font-weight: 700;
+}
+
+.close-stop-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e6ecef;
+}
+
+.close-stop-form label {
+  flex-basis: 100%;
+  margin-bottom: -0.35rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.close-stop-form input[aria-invalid="true"] {
+  border-color: #b42318;
+}
+
+.close-stop-form .submit-button {
+  min-height: 2.75rem;
+}
+
+.row-error,
+.list-error {
+  color: #b42318;
+}
+
+.row-error {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.list-status,
+.list-error {
+  margin: 1rem 0 0;
+}
+
+.list-error {
+  padding: 0.75rem 1rem;
+  border: 1px solid #efb4b0;
+  border-radius: 0.5rem;
+  background: #fff4f2;
+}

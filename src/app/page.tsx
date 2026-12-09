@@ -1,4 +1,4 @@
-import StopForm from "./stop-form";
+import StopLog from "./stop-log";
 
 export default function Home() {
   return (
@@ -11,7 +11,7 @@ export default function Home() {
         </p>
       </header>
 
-      <StopForm />
+      <StopLog />
     </main>
   );
 }

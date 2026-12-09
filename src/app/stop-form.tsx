@@ -2,25 +2,11 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import { LINES, STOP_CAUSES, type Line, type StopCause } from "@/lib/stops/types";
+import { localDateTimeInputValue } from "@/lib/stops/local-date-range";
+import { isRecord, isStringArray } from "./api-error-message";
 
 type FormField = "line" | "startTime" | "endTime" | "cause" | "comment";
 type FormErrors = Partial<Record<FormField | "_form", string[]>>;
-
-function formatDateTimeLocal(date: Date): string {
-  const localTime = new Date(date.getTime() - date.getTimezoneOffset() * 60_000);
-  return localTime.toISOString().slice(0, 16);
-}
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
-}
-
-function isStringArray(value: unknown): value is string[] {
-  return (
-    Array.isArray(value) &&
-    value.every((item: unknown) => typeof item === "string")
-  );
-}
 
 function isFormField(field: string): field is FormField {
   return (
@@ -95,7 +81,7 @@ function FieldError({
   );
 }
 
-export default function StopForm() {
+export default function StopForm({ onSaved }: { onSaved: () => void }) {
   const [line, setLine] = useState<Line>(LINES[0]);
   const [startTime, setStartTime] = useState("");
   const [endTime, setEndTime] = useState("");
@@ -106,7 +92,7 @@ export default function StopForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
-    setStartTime(formatDateTimeLocal(new Date()));
+    setStartTime(localDateTimeInputValue(new Date()));
   }, []);
 
   function clearFieldError(field: FormField): void {
@@ -152,11 +138,12 @@ export default function StopForm() {
       }
 
       setLine(LINES[0]);
-      setStartTime(formatDateTimeLocal(new Date()));
+      setStartTime(localDateTimeInputValue(new Date()));
       setEndTime("");
       setCause(STOP_CAUSES[0]);
       setComment("");
       setSuccessMessage("Stop saved.");
+      onSaved();
     } catch {
       setErrors({
         _form: ["Could not reach the server. Please try again."],
