@@ -14,3 +14,14 @@ export type CreateStopInput = z.infer<typeof createStopSchema>;
 export const closeStopSchema = z.object({
   endTime: z.iso.datetime(),
 });
+
+export const stopSchema = z.object({
+  id: z.string().min(1),
+  line: z.enum(LINES),
+  startTime: z.iso.datetime(),
+  endTime: z.iso.datetime().nullable(),
+  cause: z.enum(STOP_CAUSES),
+  comment: z.string().max(500).nullable(),
+});
+
+export const stopsSchema = z.array(stopSchema);
