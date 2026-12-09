@@ -70,9 +70,11 @@ function localDefaultFilters(): StopFilters {
 export default function StopList({
   refreshVersion,
   onClosed,
+  onDateRangeChange,
 }: {
   refreshVersion: number;
   onClosed: () => void;
+  onDateRangeChange: (fromDate: string, toDate: string) => void;
 }) {
   const [filters, setFilters] = useState<StopFilters>({
     line: "all",
@@ -125,7 +127,8 @@ export default function StopList({
       "",
       `${url.pathname}${url.search}${url.hash}`,
     );
-  }, [filters, filtersReady]);
+    onDateRangeChange(filters.fromDate, filters.toDate);
+  }, [filters, filtersReady, onDateRangeChange]);
 
   useEffect(() => {
     if (!filtersReady) {
