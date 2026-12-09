@@ -11,6 +11,7 @@ describe("StopStore", () => {
 
     try {
       const store = new StopStore(join(directory, "stops.json"));
+      const secondStore = new StopStore(join(directory, "stops.json"));
       const before = await store.list();
       const inputs = Array.from({ length: 20 }, (_, index) => {
         const lineIndex = index % LINES.length;
@@ -28,7 +29,9 @@ describe("StopStore", () => {
       });
 
       const createdStops = await Promise.all(
-        inputs.map((input) => store.create(input)),
+        inputs.map((input, index) =>
+          (index % 2 === 0 ? store : secondStore).create(input),
+        ),
       );
       const storedStops = await store.list();
       const storedIds = new Set(storedStops.map((stop) => stop.id));

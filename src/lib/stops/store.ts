@@ -12,7 +12,16 @@ import { generateSeedStops } from "./seed";
 import { validateNewStop, validateStopClosure } from "./validation";
 import type { Stop } from "./types";
 
-const fileQueues = new Map<string, Promise<void>>();
+declare global {
+  var __lineStopLogFileQueues: Map<string, Promise<void>> | undefined;
+  var __lineStopLogStore: StopStore | undefined;
+}
+
+const fileQueues =
+  (globalThis.__lineStopLogFileQueues ??= new Map<
+    string,
+    Promise<void>
+  >());
 
 function runInFileQueue<T>(
   filePath: string,
@@ -140,3 +149,5 @@ export class StopStore {
     }
   }
 }
+
+export const stopStore = globalThis.__lineStopLogStore ??= new StopStore();

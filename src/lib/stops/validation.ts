@@ -9,6 +9,14 @@ type StopInterval = Pick<Stop, "line" | "startTime" | "endTime">;
 
 export type StopConflict = "overlap" | "ongoing";
 
+export function hasStopConflictIssue(error: z.ZodError): boolean {
+  return error.issues.some(
+    (issue) =>
+      issue.code === "custom" &&
+      issue.params?.category === "stop-conflict",
+  );
+}
+
 export function findStopConflict(
   candidate: StopInterval,
   existingStops: readonly Stop[],
@@ -95,6 +103,10 @@ function addConflictIssue(
       conflict === "ongoing"
         ? "Only one ongoing stop is allowed per line"
         : "Stop overlaps another stop on this line",
+    params: {
+      category: "stop-conflict",
+      conflict,
+    },
   });
 }
 
@@ -146,6 +158,10 @@ export function validateStopClosure(
           code: "custom",
           message: "Stop is already closed",
           path: ["endTime"],
+          params: {
+            category: "stop-conflict",
+            conflict: "already-closed",
+          },
         });
         return;
       }
