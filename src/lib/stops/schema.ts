@@ -6,7 +6,11 @@ export const createStopSchema = z.object({
   startTime: z.iso.datetime(),
   endTime: z.iso.datetime().nullable().optional(),
   cause: z.enum(STOP_CAUSES),
-  comment: z.string().optional(),
+  comment: z.string().max(500).optional(),
 });
 
 export type CreateStopInput = z.infer<typeof createStopSchema>;
+
+export const closeStopSchema = z.object({
+  endTime: z.iso.datetime(),
+});
