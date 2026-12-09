@@ -134,6 +134,11 @@ describe("filterStops", () => {
     const results = filterStops(
       [
         savedStop(
+          "crossing-start",
+          "2026-12-09T09:30:00.000Z",
+          "2026-12-09T10:30:00.000Z",
+        ),
+        savedStop(
           "older-match",
           "2026-12-09T10:30:00.000Z",
           "2026-12-09T11:00:00.000Z",
@@ -159,6 +164,10 @@ describe("filterStops", () => {
       new Date("2026-12-09T13:00:00.000Z"),
     );
 
-    expect(results.map(({ id }) => id)).toEqual(["newer-match", "older-match"]);
+    expect(results.map(({ id }) => id)).toEqual([
+      "newer-match",
+      "older-match",
+      "crossing-start",
+    ]);
   });
 });

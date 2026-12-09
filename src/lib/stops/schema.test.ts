@@ -12,9 +12,9 @@ describe("createStopSchema", () => {
     expect(result.success).toBe(true);
   });
 
-  it("rejects unknown lines and non-UTC timestamps", () => {
+  it("rejects timestamps with a non-UTC offset", () => {
     const result = createStopSchema.safeParse({
-      line: "Line 4",
+      line: "Line 1",
       startTime: "2026-12-09T09:30:00+01:00",
       cause: "Mechanical failure",
     });

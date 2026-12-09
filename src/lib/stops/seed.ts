@@ -66,21 +66,6 @@ function isWorkingDay(date: Date): boolean {
   return day >= 1 && day <= 5;
 }
 
-function getOngoingDay(now: Date): Date {
-  const today = utcDay(now);
-  const minutesToday = now.getUTCHours() * 60 + now.getUTCMinutes();
-
-  if (isWorkingDay(today) && minutesToday >= WORK_START_MINUTE + 5) {
-    return today;
-  }
-
-  let previousDay = addDays(today, -1);
-  while (!isWorkingDay(previousDay)) {
-    previousDay = addDays(previousDay, -1);
-  }
-  return previousDay;
-}
-
 function getPreviousWorkingDays(day: Date, count: number): Date[] {
   const days: Date[] = [];
 
@@ -149,7 +134,7 @@ export function generateSeedStops(now: Date): Stop[] {
   let stopNumber = 1;
   let causeIndex = 0;
 
-  for (const day of getPreviousWorkingDays(getOngoingDay(now), 9)) {
+  for (const day of getPreviousWorkingDays(utcDay(now), 9)) {
     for (const line of LINES) {
       const durationMinutes = randomInteger(random, 5, 180);
       const latestStartMinute = WORK_END_MINUTE - durationMinutes;
@@ -177,36 +162,20 @@ export function generateSeedStops(now: Date): Stop[] {
     }
   }
 
-  const ongoingDay = getOngoingDay(now);
-  const ongoingDayStart = utcDay(ongoingDay).getTime();
-  const latestStartMs = Math.min(
-    now.getTime(),
-    ongoingDayStart + WORK_END_MINUTE * MINUTE_MS,
-  );
-  const availableMinutes = Math.floor(
-    (latestStartMs -
-      (ongoingDayStart + WORK_START_MINUTE * MINUTE_MS)) /
-      MINUTE_MS,
-  );
-
   const ongoingStops: readonly (readonly [Line, StopCause])[] = [
     ["Line 1", "Mechanical failure"],
     ["Line 2", "Changeover"],
   ];
 
   for (const [line, cause] of ongoingStops) {
-    const durationMinutes = Math.min(
-      randomInteger(random, 45, 120),
-      availableMinutes,
-    );
-    const startMinute =
-      Math.floor((latestStartMs - ongoingDayStart) / MINUTE_MS) -
-      durationMinutes;
+    const durationMinutes = randomInteger(random, 30, 120);
 
     seedStops.push({
       id: `seed-${String(stopNumber).padStart(3, "0")}`,
       line,
-      startTime: timestampAtMinuteOfDay(ongoingDay, startMinute),
+      startTime: new Date(
+        now.getTime() - durationMinutes * MINUTE_MS,
+      ).toISOString(),
       endTime: null,
       cause,
       comment: null,

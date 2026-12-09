@@ -26,17 +26,16 @@ function savedStop(
 }
 
 describe("stop validation", () => {
-  it("rejects an end time before or equal to the start time", () => {
-    for (const endTime of [
-      "2026-12-09T09:59:59.999Z",
-      "2026-12-09T10:00:00.000Z",
-    ]) {
-      const result = validateNewStop(
-        { ...newStop, endTime },
-        [],
-        now,
-      );
+  it("rejects invalid time ordering and future times", () => {
+    const invalidStops = [
+      { ...newStop, endTime: "2026-12-09T09:59:59.999Z" },
+      { ...newStop, endTime: "2026-12-09T10:00:00.000Z" },
+      { ...newStop, startTime: "2026-12-09T12:00:00.001Z" },
+      { ...newStop, endTime: "2026-12-09T12:00:00.001Z" },
+    ];
 
+    for (const input of invalidStops) {
+      const result = validateNewStop(input, [], now);
       expect(result.success).toBe(false);
     }
   });
@@ -73,16 +72,38 @@ describe("stop validation", () => {
         now,
       ).success,
     ).toBe(true);
+
+    expect(
+      validateNewStop(
+        {
+          ...newStop,
+          startTime: "2026-12-09T09:00:00.000Z",
+          endTime: "2026-12-09T10:00:00.000Z",
+        },
+        existing,
+        now,
+      ).success,
+    ).toBe(true);
   });
 
-  it("rejects a second ongoing stop on the same line", () => {
+  it("rejects a second ongoing stop on the same line, even at now", () => {
     const result = validateNewStop(
-      { ...newStop, startTime: "2026-12-09T11:30:00.000Z" },
+      { ...newStop, startTime: now.toISOString() },
       [savedStop("ongoing", "2026-12-09T11:00:00.000Z", null)],
       now,
     );
 
     expect(result.success).toBe(false);
+    if (!result.success) {
+      expect(
+        result.error.issues.some(
+          (issue) =>
+            issue.code === "custom" &&
+            issue.params?.category === "stop-conflict" &&
+            issue.params?.conflict === "ongoing",
+        ),
+      ).toBe(true);
+    }
   });
 
   it("rejects closing a stop that is already closed", () => {
@@ -100,7 +121,14 @@ describe("stop validation", () => {
 
     expect(result.success).toBe(false);
     if (!result.success) {
-      expect(result.error.issues[0]?.message).toBe("Stop is already closed");
+      expect(
+        result.error.issues.some(
+          (issue) =>
+            issue.code === "custom" &&
+            issue.params?.category === "stop-conflict" &&
+            issue.params?.conflict === "already-closed",
+        ),
+      ).toBe(true);
     }
   });
 
