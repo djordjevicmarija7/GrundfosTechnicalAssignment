@@ -103,4 +103,20 @@ describe("stop validation", () => {
       expect(result.error.issues[0]?.message).toBe("Stop is already closed");
     }
   });
+
+  it("allows closing an ongoing stop without conflicting with itself", () => {
+    const ongoingStop = savedStop(
+      "ongoing",
+      "2026-12-09T11:00:00.000Z",
+      null,
+    );
+    const result = validateStopClosure(
+      ongoingStop,
+      [ongoingStop],
+      { endTime: "2026-12-09T11:30:00.000Z" },
+      now,
+    );
+
+    expect(result.success).toBe(true);
+  });
 });
