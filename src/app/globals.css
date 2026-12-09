@@ -51,27 +51,130 @@ h1 {
   line-height: 1.6;
 }
 
-.overview {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-}
-
-.overview-card {
-  min-height: 10rem;
-  padding: 1.5rem;
+.form-card {
+  max-width: 44rem;
+  padding: 1.75rem;
   border: 1px solid #dce4e9;
   border-radius: 0.75rem;
   background: #fff;
+  box-shadow: 0 0.25rem 1rem rgb(23 33 43 / 5%);
 }
 
-.overview-card h2 {
-  margin-bottom: 0.75rem;
-  font-size: 1.125rem;
+.form-card h2 {
+  margin-bottom: 0.5rem;
+  font-size: 1.375rem;
 }
 
-.overview-card p {
-  margin-bottom: 0;
+.form-intro {
+  margin-bottom: 1.5rem;
   color: #526576;
   line-height: 1.5;
+}
+
+.form-fields {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.form-field label {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.form-field label span {
+  color: #637381;
+  font-weight: 400;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #b9c6cf;
+  border-radius: 0.4rem;
+  background: #fff;
+  color: #17212b;
+  font: inherit;
+}
+
+.form-field textarea {
+  min-height: 7rem;
+  resize: vertical;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  border-color: #176b87;
+  outline: 2px solid rgb(23 107 135 / 20%);
+  outline-offset: 1px;
+}
+
+.form-field [aria-invalid="true"] {
+  border-color: #b42318;
+}
+
+.field-hint {
+  margin: 0;
+  color: #637381;
+  font-size: 0.85rem;
+}
+
+.field-errors {
+  color: #b42318;
+  font-size: 0.9rem;
+}
+
+.field-errors p {
+  margin: 0;
+}
+
+.form-actions {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.form-error,
+.form-success {
+  margin: 0;
+  line-height: 1.4;
+}
+
+.form-error {
+  color: #b42318;
+}
+
+.form-success {
+  color: #176b45;
+}
+
+.submit-button {
+  width: fit-content;
+  min-height: 2.75rem;
+  padding: 0.65rem 1.25rem;
+  border: 0;
+  border-radius: 0.4rem;
+  background: #176b87;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.submit-button:hover:not(:disabled) {
+  background: #11556c;
+}
+
+.submit-button:disabled {
+  cursor: wait;
+  opacity: 0.7;
 }
