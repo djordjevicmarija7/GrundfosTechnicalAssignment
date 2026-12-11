@@ -2,11 +2,13 @@
 
 ## Tools and models
 
-- Coding agent: GitHub Copilot Free in VS Code. Model selection: Auto. The export shows `mai-code-2-flash` for requests 1 and 2 and `gpt-6-luna` for requests 3 to 22.
-- Planning and side questions: Claude chat (claude.ai, free plan), model: [write the model shown in the app]. My messages from that chat are in `prompts/00-planning-claude-chat.md`.
-- ChatGPT, for explanations of the agent's replies and the code. 
+- Coding agent: GitHub Copilot Free in VS Code. Model selection: Auto. The export shows `mai-code-2-flash` for requests 1 and 2 and `gpt-6-luna` for requests 3 to 23.
+- Planning and side questions: Claude chat (claude.ai, free plan), model: Claude Sonnet 5.5 (claude-sonnet-5-5). My messages from that chat are in `prompts/00-planning-claude-chat.md`.
+- ChatGPT, model: GPT-6, for explanations of the agent's replies and the code.
 
 ## Files
+
+All paths are from the repository root.
 
 - `prompts/PROMPTS.md` (this file): the prompts I sent to the coding agent, in order, copied from the export.
 - `prompts/agent-session.json`: the raw export of the agent session, with the agent's replies.
@@ -27,7 +29,7 @@ Create a file hello.txt with the word test, then run `node -v` in the terminal.
 ### 2. Wed 2026-12-09 12:23 (model: mai-code-2-flash)
 
 ```text
-#attachment:Technical Assignment — Digitalization Junior Developer.docx I got this assignment for a junior developer job. I have about 3-4 hours. Before we write any code, can you explain in your own words what I need to build and what is out of scope? Then suggest a plan in small steps, each one ending in a commit.
+[Technical Assignment — Digitalization Junior Developer.docx](file:///c%3A/Users/Admin/Downloads/Technical%20Assignment%20%E2%80%94%20Digitalization%20Junior%20Developer.docx) I got this assignment for a junior developer job. I have about 3-4 hours. Before we write any code, can you explain in your own words what I need to build and what is out of scope? Then suggest a plan in small steps, each one ending in a commit.
 I was thinking of a JSON file for storage, zod for validation and vitest for tests. Tell me if that's a bad idea. I'm also not sure yet what counts as an invalid stop or how to count a stop that has no end time, so give me your suggestions with reasons.
 ```
 
@@ -199,4 +201,21 @@ After the changes, run the tests. For the second-ongoing test and the overlap te
 ```text
 Now the README. Base it only on what's in the code, don't invent anything. It should say how to run the app and the tests (check which Node version is needed and include it), which libraries we used and why, the validation rules, and how ongoing stops are counted in the summary and why. It should also explain how dates and time zones are handled (UTC storage, local days converted at the edge, the range with the end excluded), how the data is stored and seeded, the assumptions we made, and what's missing or limited: the write queue only works inside one server process, there's no linter, there are no route-level tests and the seed depends on the time it's first created.
 Keep it short and plain. Then create an empty NOTES.md with the four questions from the assignment as headings and nothing under them, because I'll write the answers myself. Don't touch AGENTS.md. I'll commit it myself.
+```
+
+### 23. Wed 2026-12-09 22:10 (model: gpt-6-luna)
+
+```text
+I'm about to submit this, so I want a last check against the assignment (the Technical Assignment docx in my Downloads folder). Go through it requirement by requirement and give me a table: requirement, status (met, partly, not met), and the evidence (file and line, or the command you ran and what it showed). Please run things instead of assuming.
+Cover these:
+1. The three required parts: logging a stop (with an optional end time), the list (newest first, filters by line and date range, closing an ongoing stop) and the summary (downtime per line and per cause, largest first).
+2. The fixed list of lines and causes, and about 30 seed stops across the three lines.
+3. Server-side validation: which rules are enforced on the server, and whether any rule exists only in the browser.
+4. My two decisions, validation rules and ongoing stops in the summary: are they written in the README and do they match what the code really does?
+5. Persistence outside the browser, and that npm install and npm run dev are enough to run it. Run npm test, npx tsc --noEmit and npm run build and tell me the results.
+6. Tests: do they cover logic that could really break?
+7. Out of scope: did we build anything that wasn't asked for (login, editing or deleting stops, deployment, mobile layout, real-time updates)?
+8. Submission files: README.md, PROMPTS.md or prompts/, AGENTS.md, NOTES.md. Do they exist, and does the README match the code?
+9. Git: are the commits in a sensible order, is data/stops.json not tracked, and is the working tree clean?
+At the end, list anything not met or only partly met, ordered by importance. Don't change any files.
 ```
